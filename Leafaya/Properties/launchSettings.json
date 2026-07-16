@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Leafaya (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "Leafaya (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

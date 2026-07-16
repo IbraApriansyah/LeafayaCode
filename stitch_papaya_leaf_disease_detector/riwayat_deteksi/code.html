@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PhytoScan AI - History</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#191c1e",
+                        "background": "#f7f9fb",
+                        "on-primary-fixed-variant": "#0e5138",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#d8e3fa",
+                        "primary-fixed-dim": "#95d4b3",
+                        "on-background": "#191c1e",
+                        "secondary-fixed-dim": "#85d7ad",
+                        "surface-variant": "#e0e3e5",
+                        "on-tertiary-container": "#cfdbf2",
+                        "on-primary": "#ffffff",
+                        "tertiary-container": "#556073",
+                        "secondary": "#0e6c4a",
+                        "primary-fixed": "#b1f0ce",
+                        "tertiary": "#3d485b",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-primary-container": "#a8e7c5",
+                        "on-tertiary-fixed-variant": "#3c475a",
+                        "primary": "#0f5238",
+                        "tertiary-fixed-dim": "#bcc7dd",
+                        "outline": "#707973",
+                        "on-secondary-container": "#19724f",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#bfc9c1",
+                        "inverse-surface": "#2d3133",
+                        "inverse-primary": "#95d4b3",
+                        "surface-tint": "#2c694e",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface-bright": "#f7f9fb",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#a0f4c8",
+                        "on-tertiary-fixed": "#111c2c",
+                        "surface-dim": "#d8dadc",
+                        "on-secondary-fixed-variant": "#005236",
+                        "primary-container": "#2d6a4f",
+                        "secondary-container": "#a0f4c8",
+                        "surface": "#f7f9fb",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#002114",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f2f4f6",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#002113",
+                        "surface-container": "#eceef0",
+                        "on-surface-variant": "#404943",
+                        "surface-container-high": "#e6e8ea"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "container-max": "1440px",
+                        "gutter": "16px",
+                        "margin-page": "32px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "label-xs": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "title-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "display": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-xs": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "500" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "display": ["40px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .winui-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid #E2E8F0;
+        }
+        
+        /* Ensure safe area padding for mobile bottom nav */
+        @supports (padding-bottom: env(safe-area-inset-bottom)) {
+            .pb-safe {
+                padding-bottom: env(safe-area-inset-bottom);
+            }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-sm min-h-screen flex flex-col md:pb-0 pb-24">
+<!-- TopAppBar -->
+<header class="bg-surface shadow-sm docked full-width top-0 flex items-center justify-between px-margin-mobile h-16 w-full z-50 border-b border-surface-variant md:border-b-0 md:bg-surface-dim">
+<div class="flex items-center gap-3 text-primary">
+<span class="material-symbols-outlined text-2xl" data-weight="fill" style="font-variation-settings: 'FILL' 1;">biotech</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">PhytoScan AI</h1>
+</div>
+<!-- Desktop Nav items (Hidden on mobile) -->
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-on-surface-variant hover:bg-surface-container-high transition-colors px-3 py-2 rounded-md font-body-sm text-body-sm flex items-center gap-2" href="#">
+<span class="material-symbols-outlined">dashboard</span> Dashboard
+            </a>
+<a class="text-on-surface-variant hover:bg-surface-container-high transition-colors px-3 py-2 rounded-md font-body-sm text-body-sm flex items-center gap-2" href="#">
+<span class="material-symbols-outlined">photo_camera</span> Scan
+            </a>
+<a class="text-primary bg-secondary-container text-on-secondary-container px-4 py-2 rounded-lg font-body-sm text-body-sm flex items-center gap-2 font-medium" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">history</span> History
+            </a>
+<a class="text-on-surface-variant hover:bg-surface-container-high transition-colors px-3 py-2 rounded-md font-body-sm text-body-sm flex items-center gap-2" href="#">
+<span class="material-symbols-outlined">info</span> Info
+            </a>
+</nav>
+<!-- User Profile (Desktop) / Menu (Mobile) Placeholder -->
+<div class="flex items-center">
+<button class="md:hidden text-on-surface p-2 rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+<div class="hidden md:block w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold">
+                 U
+             </div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-page py-6">
+<!-- Page Header & Actions -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+<div>
+<h2 class="font-title-md text-title-md text-on-surface">Scan History</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Review previous diagnostic results and AI analyses.</p>
+</div>
+<button class="winui-card inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg hover:bg-surface-container-high transition-colors text-primary font-medium hover:scale-[0.98] active:scale-95 duration-150">
+<span class="material-symbols-outlined text-lg">download</span>
+                Ekspor ke JSON
+            </button>
+</div>
+<!-- History ListView -->
+<div class="space-y-3">
+<!-- List Item 1 -->
+<div class="winui-card rounded-xl p-3 flex items-center gap-4 group hover:bg-surface-container-lowest transition-all cursor-pointer relative overflow-hidden">
+<div class="w-16 h-16 rounded-lg bg-surface-variant flex-shrink-0 overflow-hidden relative">
+<img alt="Detailed close-up of a vibrant green agricultural leaf showing early signs of subtle discoloration. The lighting is bright and natural, typical of a sun-drenched research field. The overall aesthetic aligns with a clean, light-mode precision agricultural tool, utilizing soft botanical greens and sharp focus." class="w-full h-full object-cover" data-alt="Detailed close-up of a vibrant green agricultural leaf showing early signs of subtle discoloration. The lighting is bright and natural, typical of a sun-drenched research field. The overall aesthetic aligns with a clean, light-mode precision agricultural tool, utilizing soft botanical greens and sharp focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBf8z4sMS0xVmvlP2_cE2G-2YmPLQ0rWZI08S3LbhM1ExVq0RHh5P6Qk7_eyhU81SgzITFe7UPKRkjEUnOeRrzlNoom2weFO45eOFYHAi8Zjxk2zY-VxoB4BBb30tCOiAF-bUWaBhfYGu1vrX3Hve5tmL8BOJwOsasHnZrCnBiYkqJPYzBAR7af_ux8CAxAMIu77u2-cQVWXGTxymvfLXdeucAxffBZVks2ovMaAJTL6eCPwV5_B1_NYPunf-uggN3P42wQHOxwSQ"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2 mb-1">
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-xs text-label-xs inline-flex items-center">
+                            Healthy
+                        </span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">98% Confidence</span>
+</div>
+<h3 class="font-body-sm text-body-sm font-semibold text-on-surface truncate">Tomato Leaf - Plot B4</h3>
+<p class="font-label-xs text-label-xs text-on-surface-variant mt-0.5">Oct 24, 2023 • 14:32</p>
+</div>
+<button class="p-2 text-on-surface-variant hover:text-error hover:bg-error-container rounded-full opacity-0 group-hover:opacity-100 transition-all absolute right-4 focus:opacity-100">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+<!-- List Item 2 -->
+<div class="winui-card rounded-xl p-3 flex items-center gap-4 group hover:bg-surface-container-lowest transition-all cursor-pointer relative overflow-hidden">
+<div class="w-16 h-16 rounded-lg bg-surface-variant flex-shrink-0 overflow-hidden relative border border-error/20">
+<img alt="Macro photograph of a diseased plant leaf displaying distinct brown fungal spots and yellowing edges. The setting feels like a controlled laboratory environment with clinical white lighting highlighting the pathology. The visual style is highly detailed, emphasizing scientific accuracy within a modern, light-themed diagnostic interface." class="w-full h-full object-cover" data-alt="Macro photograph of a diseased plant leaf displaying distinct brown fungal spots and yellowing edges. The setting feels like a controlled laboratory environment with clinical white lighting highlighting the pathology. The visual style is highly detailed, emphasizing scientific accuracy within a modern, light-themed diagnostic interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdXtu4VIyBNiDVlPsDXHJuJhKoAO7wLjlj9x8tk35PlNKL1dKpTRSldJBqtrHzAEwpwJzA7rP7A8uZFTFpgSHvKZU3nr6ECVnKl5HHCdnANXUnC_QjrVaEY-Oa69x65ZMsC3oNd8xDjLmc--6grGtXFPgo3-be3N_8hLHAEkv-rXTizNuGONUWGE8_M4yjL0t1W2j43_Wh2jbBzRYJL1D-gDggaO5AgoTrmENO-A9kD5sGOs_lYE0bQpqXoe-4PuwSd30q7SWxaw"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2 mb-1">
+<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-xs text-label-xs inline-flex items-center">
+                            Fungal Infection
+                        </span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">92% Confidence</span>
+</div>
+<h3 class="font-body-sm text-body-sm font-semibold text-on-surface truncate">Corn Leaf - Plot A1</h3>
+<p class="font-label-xs text-label-xs text-on-surface-variant mt-0.5">Oct 23, 2023 • 09:15</p>
+</div>
+<button class="p-2 text-on-surface-variant hover:text-error hover:bg-error-container rounded-full opacity-0 group-hover:opacity-100 transition-all absolute right-4 focus:opacity-100">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+<!-- List Item 3 -->
+<div class="winui-card rounded-xl p-3 flex items-center gap-4 group hover:bg-surface-container-lowest transition-all cursor-pointer relative overflow-hidden">
+<div class="w-16 h-16 rounded-lg bg-surface-variant flex-shrink-0 overflow-hidden relative">
+<img alt="Crisp, high-resolution image of a broad, healthy tropical leaf resting on a clean, light surface. The lighting is soft and even, typical of modern corporate modernism design principles. The image conveys health and vitality, fitting perfectly into a sophisticated, light-mode AI agricultural application." class="w-full h-full object-cover" data-alt="Crisp, high-resolution image of a broad, healthy tropical leaf resting on a clean, light surface. The lighting is soft and even, typical of modern corporate modernism design principles. The image conveys health and vitality, fitting perfectly into a sophisticated, light-mode AI agricultural application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_ClaBmo9JRNXVVQJzS7OVzrG6yZxdJgics6_pz1EsgzQKSpb3heef7TV3Ca81DR1sZk7CtbdglLkHYEzdRgMr2vwjZqsI03J0xtC7h-umYuG4JkG_kVziUloKCNTX3nzZOjZG_dbOSoP0nutZl-G5C4gohHCmKA2YP1DUaHbczxTAjmpb7NMoXmd3U3ty9xKSlisPw8WeIyODp6cQcz1qOVJedLkltg2ohlT114H6NJ3YWWV4f3J1OxDfMrBxzuBSEhHNpICR6w"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2 mb-1">
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-xs text-label-xs inline-flex items-center">
+                            Healthy
+                        </span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">99% Confidence</span>
+</div>
+<h3 class="font-body-sm text-body-sm font-semibold text-on-surface truncate">Banana Leaf - Sector 7</h3>
+<p class="font-label-xs text-label-xs text-on-surface-variant mt-0.5">Oct 21, 2023 • 16:45</p>
+</div>
+<button class="p-2 text-on-surface-variant hover:text-error hover:bg-error-container rounded-full opacity-0 group-hover:opacity-100 transition-all absolute right-4 focus:opacity-100">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden bg-surface-container shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] docked full-width bottom-0 rounded-t-xl fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 px-2 pb-safe">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-variant rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">dashboard</span>
+<span class="font-label-xs text-label-xs">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-variant rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">photo_camera</span>
+<span class="font-label-xs text-label-xs">Scan</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 transform scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">history</span>
+<span class="font-label-xs text-label-xs font-semibold">History</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-variant rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">info</span>
+<span class="font-label-xs text-label-xs">Info</span>
+</a>
+</nav>
+<script>
+        // Simple interaction for delete buttons
+        document.querySelectorAll('button[aria-label="Delete"]' || '.hover\\:text-error').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation(); // Prevent card click
+                const item = e.target.closest('.winui-card');
+                if(item) {
+                    item.style.opacity = '0';
+                    item.style.transform = 'scale(0.95)';
+                    setTimeout(() => item.remove(), 300);
+                }
+            });
+        });
+    </script>
+</body></html>

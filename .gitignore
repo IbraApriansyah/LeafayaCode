@@ -1,0 +1,41 @@
+## Visual Studio
+.vs/
+*.user
+*.rsuser
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Build results
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+
+## .NET
+project.lock.json
+project.assets.json
+artifacts/
+TestResults/
+*.nupkg
+*.snupkg
+
+## Publish output
+publish/
+*.Publish.xml
+*.pubxml.user
+
+## Logs and diagnostics
+*.log
+*.tlog
+*.tmp
+*.temp
+
+## OS files
+.DS_Store
+Thumbs.db
+Desktop.ini

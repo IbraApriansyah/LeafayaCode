@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="Leafaya.Views.ScanView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer>
+        <Grid MaxWidth="1240" ColumnSpacing="28">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="340" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Spacing="22">
+                <StackPanel Spacing="6">
+                    <TextBlock
+                        FontSize="34"
+                        FontWeight="SemiBold"
+                        Text="Upload Papaya Leaf" />
+                    <TextBlock
+                        FontSize="14"
+                        Foreground="{StaticResource MutedTextBrush}"
+                        Text="Ambil atau unggah foto daun yang jelas, terang, dan fokus pada area gejala." />
+                </StackPanel>
+
+                <Border
+                    Height="500"
+                    Background="{StaticResource SurfaceBrush}"
+                    BorderBrush="{StaticResource OutlineBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="10">
+                    <Border
+                        BorderBrush="{StaticResource OutlineBrush}"
+                        BorderThickness="2"
+                        CornerRadius="6">
+                        <Grid>
+                            <Image
+                                x:Name="PreviewImage"
+                                Stretch="Uniform"
+                                Visibility="Collapsed" />
+                            <StackPanel
+                                x:Name="UploadPlaceholder"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Spacing="18">
+                                <SymbolIcon
+                                    Width="72"
+                                    Height="72"
+                                    Foreground="{StaticResource PrimaryBrush}"
+                                    Symbol="Upload" />
+                                <TextBlock
+                                    HorizontalAlignment="Center"
+                                    FontSize="28"
+                                    FontWeight="SemiBold"
+                                    Text="Drag &amp; Drop Image Here" />
+                                <TextBlock
+                                    HorizontalAlignment="Center"
+                                    FontSize="14"
+                                    Foreground="{StaticResource MutedTextBrush}"
+                                    Text="atau pilih file JPG/PNG dari komputer" />
+                                <Button
+                                    Padding="18,10"
+                                    Background="{StaticResource PrimaryBrush}"
+                                    BorderBrush="{StaticResource PrimaryBrush}"
+                                    Click="ChooseImageButton_Click"
+                                    CornerRadius="8">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <SymbolIcon Foreground="White" Symbol="Find" />
+                                        <TextBlock Foreground="White" Text="Browse Files" />
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </Border>
+
+                <Grid ColumnSpacing="14">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="190" />
+                        <ColumnDefinition Width="190" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Button
+                        Padding="16,12"
+                        Background="{StaticResource SurfaceBrush}"
+                        BorderBrush="{StaticResource OutlineBrush}"
+                        CornerRadius="8">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <SymbolIcon Symbol="Camera" />
+                            <TextBlock Text="Ambil Foto" />
+                        </StackPanel>
+                    </Button>
+                    <Button
+                        Grid.Column="1"
+                        Padding="16,12"
+                        Background="{StaticResource SurfaceBrush}"
+                        BorderBrush="{StaticResource OutlineBrush}"
+                        Click="ChooseImageButton_Click"
+                        CornerRadius="8">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <SymbolIcon Symbol="Pictures" />
+                            <TextBlock Text="Galeri" />
+                        </StackPanel>
+                    </Button>
+                    <Button
+                        x:Name="AnalyzeButton"
+                        Grid.Column="2"
+                        Padding="24,14"
+                        HorizontalAlignment="Right"
+                        Background="{StaticResource PrimaryBrush}"
+                        BorderBrush="{StaticResource PrimaryBrush}"
+                        Click="AnalyzeButton_Click"
+                        CornerRadius="8">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <SymbolIcon Foreground="White" Symbol="View" />
+                            <TextBlock
+                                x:Name="AnalyzeButtonText"
+                                FontSize="16"
+                                FontWeight="SemiBold"
+                                Foreground="White"
+                                Text="Analyze Scan" />
+                        </StackPanel>
+                    </Button>
+                </Grid>
+                <TextBlock
+                    x:Name="StatusText"
+                    FontSize="13"
+                    Foreground="{StaticResource MutedTextBrush}"
+                    Text="Pilih gambar daun pepaya untuk memulai inferensi." />
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Spacing="20">
+                <Border
+                    x:Name="ResultCard"
+                    Style="{StaticResource CardBorderStyle}"
+                    Visibility="Collapsed">
+                    <StackPanel Spacing="14">
+                        <TextBlock
+                            FontSize="20"
+                            FontWeight="SemiBold"
+                            Text="Hasil Inferensi" />
+                        <TextBlock
+                            x:Name="PredictionLabel"
+                            FontSize="28"
+                            FontWeight="SemiBold"
+                            Foreground="{StaticResource PrimaryBrush}" />
+                        <TextBlock
+                            x:Name="PredictionConfidence"
+                            FontSize="14"
+                            Foreground="{StaticResource MutedTextBrush}" />
+                        <ProgressBar
+                            x:Name="ConfidenceBar"
+                            Height="8"
+                            Foreground="{StaticResource PrimaryBrush}"
+                            Maximum="100" />
+                        <ItemsControl x:Name="ProbabilityList">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,4">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding Label}" />
+                                        <TextBlock
+                                            Grid.Column="1"
+                                            Foreground="{StaticResource MutedTextBrush}"
+                                            Text="{Binding ProbabilityText}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardBorderStyle}">
+                    <StackPanel Spacing="14">
+                        <TextBlock
+                            FontSize="20"
+                            FontWeight="SemiBold"
+                            Text="Requirements" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Foreground="{StaticResource MutedTextBrush}" Text="Format" />
+                            <TextBlock Grid.Column="1" FontWeight="SemiBold" Text="JPG, PNG" />
+                        </Grid>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Foreground="{StaticResource MutedTextBrush}" Text="Max Size" />
+                            <TextBlock Grid.Column="1" FontWeight="SemiBold" Text="5MB" />
+                        </Grid>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Foreground="{StaticResource MutedTextBrush}" Text="Resolution" />
+                            <TextBlock Grid.Column="1" FontWeight="SemiBold" Text="Min 800x600" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardBorderStyle}">
+                    <StackPanel Spacing="14">
+                        <TextBlock
+                            FontSize="20"
+                            FontWeight="SemiBold"
+                            Text="Upload Tips" />
+                        <TextBlock Text="Pastikan daun terkena cahaya merata dan fokus tajam." TextWrapping="Wrap" />
+                        <TextBlock Text="Ambil seluruh daun bila memungkinkan, atau dekatkan area gejala dengan jelas." TextWrapping="Wrap" />
+                        <TextBlock
+                            Foreground="{StaticResource ErrorTextBrush}"
+                            Text="Hindari foto buram, bayangan tebal, dan pantulan cahaya kuat."
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

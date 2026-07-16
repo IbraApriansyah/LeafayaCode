@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PhytoScan AI - Analysis Results</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-surface": "#191c1e",
+                        "background": "#f7f9fb",
+                        "on-primary-fixed-variant": "#0e5138",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#d8e3fa",
+                        "primary-fixed-dim": "#95d4b3",
+                        "on-background": "#191c1e",
+                        "secondary-fixed-dim": "#85d7ad",
+                        "surface-variant": "#e0e3e5",
+                        "on-tertiary-container": "#cfdbf2",
+                        "on-primary": "#ffffff",
+                        "tertiary-container": "#556073",
+                        "secondary": "#0e6c4a",
+                        "primary-fixed": "#b1f0ce",
+                        "tertiary": "#3d485b",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-primary-container": "#a8e7c5",
+                        "on-tertiary-fixed-variant": "#3c475a",
+                        "primary": "#0f5238",
+                        "tertiary-fixed-dim": "#bcc7dd",
+                        "outline": "#707973",
+                        "on-secondary-container": "#19724f",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#bfc9c1",
+                        "inverse-surface": "#2d3133",
+                        "inverse-primary": "#95d4b3",
+                        "surface-tint": "#2c694e",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface-bright": "#f7f9fb",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#a0f4c8",
+                        "on-tertiary-fixed": "#111c2c",
+                        "surface-dim": "#d8dadc",
+                        "on-secondary-fixed-variant": "#005236",
+                        "primary-container": "#2d6a4f",
+                        "secondary-container": "#a0f4c8",
+                        "surface": "#f7f9fb",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#002114",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f2f4f6",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#002113",
+                        "surface-container": "#eceef0",
+                        "on-surface-variant": "#404943",
+                        "surface-container-high": "#e6e8ea"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "margin-mobile": "16px",
+                        "container-max": "1440px",
+                        "gutter": "16px",
+                        "margin-page": "32px",
+                        "unit": "4px"
+                    },
+                    fontFamily: {
+                        "label-xs": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "title-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "display": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    fontSize: {
+                        "label-xs": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "500" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "display": ["40px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-sm antialiased selection:bg-primary-container selection:text-on-primary-container">
+<header class="bg-surface fixed w-full top-0 shadow-sm flex items-center justify-between px-margin-mobile h-16 z-50 transition-colors">
+<div class="flex items-center gap-3">
+<button class="text-on-surface-variant hover:bg-surface-container-high transition-colors p-2 rounded-full flex items-center justify-center active:scale-95 duration-150">
+<span class="material-symbols-outlined text-title-md">arrow_back</span>
+</button>
+<span class="text-headline-lg-mobile font-headline-lg-mobile font-bold text-primary">PhytoScan AI</span>
+</div>
+<span class="material-symbols-outlined text-primary text-[28px]">biotech</span>
+</header>
+<main class="pt-20 pb-32 px-margin-mobile max-w-[600px] mx-auto space-y-6">
+<section class="relative rounded-xl overflow-hidden shadow-sm border border-surface-variant bg-surface-container-lowest group">
+<div class="aspect-square w-full relative bg-surface-container-low">
+<img alt="Analyzed Leaf" class="w-full h-full object-cover" data-alt="A highly detailed, macro photograph of a broad green plant leaf showing distinct signs of viral infection, specifically chlorotic ring spots and mottling indicative of Papaya Ringspot Virus. The leaf is illuminated by bright, clinical white light against a neutral background, emphasizing the diseased texture and discoloration. The aesthetic is clean, scientific, and precise, aligning with a professional agricultural diagnostic tool interface. The image feels sharp, authoritative, and analytical." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqohtb8BLJM_rXjkXKdvsRfdrxaaTEc0O0KlfJ89VhwM4bufZ_idAYXVixJGWMYkIKZklJkaclkzJ5M3eaZ3CcwEEtV8LnwJGuIlOP8VOvw6gKVqar53TTDcbMHXuuMACDaDVc8tX0ltxIQuYTfY2x1_td2FORoCZmRHma70XjFBCGHGeABC3QgndzsBTfeIZdGdltdSJo3Ori60zQfE1hDdQ_nemb9_mzcOcGP1tma4wfTrBnZQCrhdsnTDqnY-tERsVVgGZSDg"/>
+<div class="absolute inset-0 bg-gradient-to-b from-black/10 to-transparent pointer-events-none"></div>
+<div class="absolute top-[25%] left-[20%] w-[40%] h-[35%] border-2 border-primary rounded-lg shadow-[0_0_0_2px_rgba(255,255,255,0.5)] pointer-events-none animate-pulse">
+<div class="absolute -top-7 left-[-2px] bg-primary text-on-primary font-label-xs text-label-xs px-2 py-1 rounded-t-DEFAULT shadow-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">center_focus_strong</span>
+                        Detection Region
+                    </div>
+</div>
+</div>
+<div class="p-4 flex flex-col gap-1 border-t border-surface-variant bg-surface-container-lowest">
+<div class="flex items-center justify-between">
+<h2 class="font-title-md text-title-md text-on-surface">Bercak Cincin</h2>
+<span class="bg-error-container text-on-error-container font-label-xs text-label-xs px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+                        Viral Infection
+                    </span>
+</div>
+<p class="text-on-surface-variant font-body-sm text-body-sm">Papaya Ringspot Virus (PRSV)</p>
+</div>
+</section>
+<section class="bg-surface-container-lowest border border-surface-variant rounded-xl p-5 shadow-sm space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="font-title-md text-title-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">analytics</span>
+                    Confidence Score
+                </h3>
+<span class="font-title-md text-title-md text-primary font-semibold">94%</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2.5 overflow-hidden">
+<div class="bg-primary h-2.5 rounded-full transition-all duration-1000 ease-out" style="width: 94%;"></div>
+</div>
+<p class="text-on-surface-variant font-label-xs text-label-xs mt-2">AI diagnostic certainty based on visual morphology analysis.</p>
+</section>
+<section class="bg-surface-container-lowest border border-surface-variant rounded-xl shadow-sm overflow-hidden">
+<div class="border-b border-surface-variant px-5 py-3 bg-surface-container-low flex gap-6">
+<button class="font-title-md text-body-sm text-primary border-b-2 border-primary pb-1 font-semibold">Overview</button>
+<button class="font-title-md text-body-sm text-on-surface-variant hover:text-on-surface transition-colors pb-1">Treatment</button>
+</div>
+<div class="p-5 space-y-4">
+<div>
+<h4 class="font-title-md text-body-sm font-semibold mb-1">Symptoms</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                        Characterized by severe mottling and distortion of leaves, often accompanied by prominent dark green ringspots on the fruit and water-soaked streaks on the stems and petioles.
+                    </p>
+</div>
+<div class="h-px w-full bg-surface-variant"></div>
+<div>
+<h4 class="font-title-md text-body-sm font-semibold mb-1">Transmission</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed flex items-start gap-2">
+<span class="material-symbols-outlined text-[18px] text-tertiary-container mt-0.5">pest_control</span>
+                        Primarily transmitted by aphids in a non-persistent manner. Not seed-borne.
+                    </p>
+</div>
+</div>
+</section>
+</main>
+<div class="fixed bottom-0 left-0 w-full bg-surface/90 backdrop-blur-md border-t border-surface-variant p-4 pb-safe shadow-[0_-4px_16px_rgba(0,0,0,0.05)] z-40">
+<div class="max-w-[600px] mx-auto flex gap-3">
+<button class="flex-1 bg-surface-container-lowest border border-outline-variant text-primary font-title-md text-body-sm py-3 px-4 rounded-lg flex items-center justify-center gap-2 hover:bg-surface-container-low active:scale-95 transition-all duration-150">
+<span class="material-symbols-outlined">share</span>
+</button>
+<button class="flex-[3] bg-primary text-on-primary font-title-md text-title-md py-3 px-6 rounded-lg flex items-center justify-center gap-2 hover:bg-primary-container transition-all duration-150 active:scale-95 shadow-sm">
+<span class="material-symbols-outlined icon-fill">bookmark_add</span>
+                Simpan ke Riwayat
+            </button>
+</div>
+</div>
+</body></html>

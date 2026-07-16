@@ -1,0 +1,69 @@
+g<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="Leafaya.Views.InfoView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer>
+        <StackPanel MaxWidth="960" Spacing="22">
+            <TextBlock
+                FontSize="34"
+                FontWeight="SemiBold"
+                Text="Agri-Precision UI" />
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="14">
+                    <TextBlock
+                        FontSize="22"
+                        FontWeight="SemiBold"
+                        Text="Brand &amp; Style" />
+                    <TextBlock
+                        Foreground="{StaticResource MutedTextBrush}"
+                        Text="Leafaya menggunakan gaya WinUI 3 yang bersih, ilmiah, dan mudah dipindai. Palet hijau botani dipakai untuk aksi utama, status sehat, dan konteks pertanian presisi."
+                        TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <Grid ColumnSpacing="18">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border Style="{StaticResource CardBorderStyle}">
+                    <StackPanel Spacing="10">
+                        <TextBlock FontWeight="SemiBold" Text="Primary" />
+                        <Border Height="64" Background="{StaticResource PrimaryBrush}" CornerRadius="8" />
+                        <TextBlock Foreground="{StaticResource MutedTextBrush}" Text="#0F5238" />
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource CardBorderStyle}">
+                    <StackPanel Spacing="10">
+                        <TextBlock FontWeight="SemiBold" Text="Healthy" />
+                        <Border Height="64" Background="{StaticResource SecondaryContainerBrush}" CornerRadius="8" />
+                        <TextBlock Foreground="{StaticResource MutedTextBrush}" Text="#A0F4C8" />
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="2" Style="{StaticResource CardBorderStyle}">
+                    <StackPanel Spacing="10">
+                        <TextBlock FontWeight="SemiBold" Text="Detected" />
+                        <Border Height="64" Background="{StaticResource ErrorContainerBrush}" CornerRadius="8" />
+                        <TextBlock Foreground="{StaticResource MutedTextBrush}" Text="#FFDAD6" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="12">
+                    <TextBlock
+                        FontSize="22"
+                        FontWeight="SemiBold"
+                        Text="Included Screens" />
+                    <TextBlock Text="Dashboard - ringkasan aktivitas dan statistik kebun." />
+                    <TextBlock Text="Pindai Daun - upload foto, ambil gambar, dan mulai analisis." />
+                    <TextBlock Text="Hasil Analisis - visual region deteksi, confidence score, gejala, dan transmisi." />
+                    <TextBlock Text="Riwayat Deteksi - pencarian, filter, ekspor, dan daftar rekaman scan." />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

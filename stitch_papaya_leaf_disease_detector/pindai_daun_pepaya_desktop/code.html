@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PhytoScan AI - Scan</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#191c1e",
+                        "background": "#f7f9fb",
+                        "on-primary-fixed-variant": "#0e5138",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#d8e3fa",
+                        "primary-fixed-dim": "#95d4b3",
+                        "on-background": "#191c1e",
+                        "secondary-fixed-dim": "#85d7ad",
+                        "surface-variant": "#e0e3e5",
+                        "on-tertiary-container": "#cfdbf2",
+                        "on-primary": "#ffffff",
+                        "tertiary-container": "#556073",
+                        "secondary": "#0e6c4a",
+                        "primary-fixed": "#b1f0ce",
+                        "tertiary": "#3d485b",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-primary-container": "#a8e7c5",
+                        "on-tertiary-fixed-variant": "#3c475a",
+                        "primary": "#0f5238",
+                        "tertiary-fixed-dim": "#bcc7dd",
+                        "outline": "#707973",
+                        "on-secondary-container": "#19724f",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#bfc9c1",
+                        "inverse-surface": "#2d3133",
+                        "inverse-primary": "#95d4b3",
+                        "surface-tint": "#2c694e",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface-bright": "#f7f9fb",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#a0f4c8",
+                        "on-tertiary-fixed": "#111c2c",
+                        "surface-dim": "#d8dadc",
+                        "on-secondary-fixed-variant": "#005236",
+                        "primary-container": "#2d6a4f",
+                        "secondary-container": "#a0f4c8",
+                        "surface": "#f7f9fb",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#002114",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f2f4f6",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#002113",
+                        "surface-container": "#eceef0",
+                        "on-surface-variant": "#404943",
+                        "surface-container-high": "#e6e8ea"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "container-max": "1440px",
+                        "gutter": "16px",
+                        "margin-page": "32px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "label-xs": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "title-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "display": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-xs": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "500" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "display": ["40px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* WinUI 3 Specific Styles */
+        .winui-card {
+            background-color: theme('colors.surface-container-lowest');
+            border: 1px solid theme('colors.surface-variant');
+            border-radius: theme('borderRadius.lg');
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        
+        .winui-button-primary {
+            background-color: theme('colors.primary');
+            color: theme('colors.on-primary');
+            border-radius: theme('borderRadius.lg');
+            transition: all 0.15s ease-in-out;
+        }
+        .winui-button-primary:hover {
+            background-color: theme('colors.primary-container');
+            color: theme('colors.on-primary-container');
+        }
+        .winui-button-primary:active {
+            transform: scale(0.98);
+        }
+        
+        .winui-button-secondary {
+            background-color: transparent;
+            color: theme('colors.on-surface');
+            border: 1px solid theme('colors.outline');
+            border-radius: theme('borderRadius.lg');
+            transition: all 0.15s ease-in-out;
+        }
+        .winui-button-secondary:hover {
+            background-color: theme('colors.surface-container-high');
+        }
+        .winui-button-secondary:active {
+            transform: scale(0.98);
+            background-color: theme('colors.surface-variant');
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-sm h-screen overflow-hidden flex antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- Side Navigation Pane (WinUI Left Nav) -->
+<nav class="w-64 bg-surface-container-low border-r border-surface-variant flex flex-col pt-6 z-10 flex-shrink-0">
+<div class="px-6 mb-8 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="biotech">biotech</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary tracking-tight">PhytoScan AI</h1>
+</div>
+<div class="flex-1 flex flex-col gap-2 px-3">
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 rounded-lg hover:bg-surface-variant transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform" data-icon="dashboard">dashboard</span>
+<span class="font-body-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 bg-secondary-container text-on-secondary-container px-4 py-3 rounded-lg shadow-sm" href="#">
+<span class="material-symbols-outlined" data-icon="photo_camera" data-weight="fill">photo_camera</span>
+<span class="font-body-sm font-semibold">Scan</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 rounded-lg hover:bg-surface-variant transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform" data-icon="history">history</span>
+<span class="font-body-sm font-medium">History</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 rounded-lg hover:bg-surface-variant transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform" data-icon="info">info</span>
+<span class="font-body-sm font-medium">Info</span>
+</a>
+</div>
+<div class="p-4 mt-auto border-t border-surface-variant">
+<div class="flex items-center gap-3 px-2 py-2">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold">
+                DR
+            </div>
+<div class="flex flex-col">
+<span class="font-body-sm font-semibold text-on-surface">Dr. Researcher</span>
+<span class="font-label-xs text-on-surface-variant">Lab Account</span>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Workspace Canvas -->
+<main class="flex-1 flex flex-col min-w-0 overflow-auto bg-surface relative">
+<!-- Top Bar -->
+<header class="h-16 flex items-center justify-between px-8 border-b border-surface-variant bg-surface sticky top-0 z-20">
+<h2 class="font-title-md text-title-md text-on-surface font-semibold">Upload Papaya Leaf</h2>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-surface-variant transition-colors flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</header>
+<!-- Content Area -->
+<div class="flex-1 p-8 overflow-y-auto">
+<div class="max-w-[1440px] mx-auto w-full flex flex-col lg:flex-row gap-8">
+<!-- Center Column: Upload and Actions -->
+<div class="flex-1 flex flex-col gap-6 max-w-4xl">
+<p class="font-body-sm text-body-sm text-on-surface-variant text-base">
+                    Capture or upload a clear image of the affected leaf for AI diagnosis. Ensure the image is well-lit and focused on the symptoms.
+                </p>
+<!-- Large Upload Area (WinUI Card Style) -->
+<div class="winui-card p-2 bg-surface-container-lowest">
+<div class="relative flex flex-col items-center justify-center w-full h-[500px] rounded-[6px] border-2 border-dashed border-outline-variant hover:border-primary bg-surface-container-lowest hover:bg-surface-container-low transition-colors cursor-pointer group overflow-hidden" id="drop-zone">
+<!-- Placeholder State -->
+<div class="flex flex-col items-center justify-center text-center p-8 w-full h-full z-10" id="upload-placeholder">
+<span class="material-symbols-outlined text-6xl text-tertiary-fixed-dim mb-6 group-hover:text-primary transition-colors duration-300" data-icon="upload_file" data-weight="fill">upload_file</span>
+<h3 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-3">Drag &amp; Drop Image Here</h3>
+<p class="font-body-sm text-on-surface-variant text-base mb-6">or click to browse files from your computer</p>
+<div class="flex gap-4">
+<button class="winui-button-primary flex items-center justify-center gap-2 py-2.5 px-5 shadow-sm" id="btn-browse-inline">
+<span class="material-symbols-outlined text-[20px]" data-icon="search">search</span>
+<span class="font-label-xs text-sm font-semibold">Browse Files</span>
+</button>
+</div>
+</div>
+<!-- Image Preview State (Hidden by default) -->
+<div class="absolute inset-0 w-full h-full hidden z-20 bg-surface-container-lowest" id="image-preview-container">
+<img alt="Preview of uploaded papaya leaf" class="w-full h-full object-contain p-4" data-alt="A clean, modern placeholder image representing a macro, highly-detailed photograph of a papaya leaf with subtle, early-stage yellowing spots indicating potential fungal infection. The lighting is bright, natural daylight mimicking a professional agricultural setting. The aesthetic is clinical and precise, aligned with a scientific AI diagnostic tool interface. Colors are vibrant greens with sharp focus on leaf veins." id="image-preview" src=""/>
+<!-- Overlay Controls -->
+<div class="absolute top-4 right-4 flex gap-2">
+<button aria-label="Remove image" class="bg-surface-container-lowest text-error p-3 rounded-lg shadow-md border border-surface-variant hover:bg-error-container transition-colors flex items-center justify-center group" id="remove-btn">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+<span class="ml-2 font-label-xs font-semibold hidden group-hover:inline-block">Remove</span>
+</button>
+</div>
+</div>
+<!-- Hidden Input -->
+<input accept="image/jpeg, image/png" class="hidden" id="file-input" type="file"/>
+</div>
+</div>
+<!-- Action Buttons (WinUI Style) -->
+<div class="flex gap-4 items-center">
+<button class="winui-button-secondary flex items-center justify-center gap-2 py-3 px-6 flex-1 max-w-[200px]" id="btn-capture">
+<span class="material-symbols-outlined text-[20px]" data-icon="photo_camera">photo_camera</span>
+<span class="font-label-xs text-sm font-semibold">Ambil Foto</span>
+</button>
+<button class="winui-button-secondary flex items-center justify-center gap-2 py-3 px-6 flex-1 max-w-[200px]" id="btn-gallery">
+<span class="material-symbols-outlined text-[20px]" data-icon="image">image</span>
+<span class="font-label-xs text-sm font-semibold">Galeri</span>
+</button>
+<div class="flex-1 flex justify-end">
+<button class="winui-button-primary min-w-[240px] py-4 px-8 flex items-center justify-center gap-3 opacity-50 cursor-not-allowed shadow-sm text-lg" disabled="" id="btn-analyze">
+<span class="material-symbols-outlined" data-icon="document_scanner">document_scanner</span>
+<span class="font-title-md font-semibold">Analyze Scan</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Right Column: Guidelines & Requirements Sidebar -->
+<aside class="w-full lg:w-80 flex-shrink-0 flex flex-col gap-6">
+<!-- Requirements Card -->
+<div class="winui-card p-6 bg-surface-container-lowest">
+<h3 class="font-title-md text-on-surface mb-4 flex items-center gap-2 font-semibold border-b border-surface-variant pb-3">
+<span class="material-symbols-outlined text-primary" data-icon="rule">rule</span>
+                        Requirements
+                    </h3>
+<ul class="space-y-3">
+<li class="flex justify-between items-center">
+<span class="font-body-sm text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-base" data-icon="description">description</span> Format
+                            </span>
+<span class="font-body-sm font-semibold text-on-surface">JPG, PNG</span>
+</li>
+<li class="flex justify-between items-center">
+<span class="font-body-sm text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-base" data-icon="weight">weight</span> Max Size
+                            </span>
+<span class="font-body-sm font-semibold text-on-surface">5MB</span>
+</li>
+<li class="flex justify-between items-center">
+<span class="font-body-sm text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-base" data-icon="aspect_ratio">aspect_ratio</span> Resolution
+                            </span>
+<span class="font-body-sm font-semibold text-on-surface">Min 800x600</span>
+</li>
+</ul>
+</div>
+<!-- Tips Card -->
+<div class="winui-card p-6 bg-surface-container-lowest flex-1">
+<h3 class="font-title-md text-on-surface mb-4 flex items-center gap-2 font-semibold border-b border-surface-variant pb-3">
+<span class="material-symbols-outlined text-primary" data-icon="lightbulb">lightbulb</span>
+                        Upload Tips
+                    </h3>
+<ul class="space-y-4">
+<li class="flex gap-3 items-start">
+<span class="material-symbols-outlined text-secondary mt-0.5" data-icon="check_circle">check_circle</span>
+<p class="font-body-sm text-on-surface">Ensure the leaf is well-lit and in sharp focus.</p>
+</li>
+<li class="flex gap-3 items-start">
+<span class="material-symbols-outlined text-secondary mt-0.5" data-icon="check_circle">check_circle</span>
+<p class="font-body-sm text-on-surface">Capture the entire leaf if possible, or zoom in clearly on affected areas.</p>
+</li>
+<li class="flex gap-3 items-start">
+<span class="material-symbols-outlined text-error mt-0.5" data-icon="cancel">cancel</span>
+<p class="font-body-sm text-on-surface">Avoid blurry images, heavy shadows, or strong glare.</p>
+</li>
+<li class="flex gap-3 items-start">
+<span class="material-symbols-outlined text-error mt-0.5" data-icon="cancel">cancel</span>
+<p class="font-body-sm text-on-surface">Do not upload images with multiple overlapping leaves if diagnosing a specific spot.</p>
+</li>
+</ul>
+</div>
+</aside>
+</div>
+</div>
+</main>
+<!-- Interactive Script -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const dropZone = document.getElementById('drop-zone');
+            const fileInput = document.getElementById('file-input');
+            const placeholder = document.getElementById('upload-placeholder');
+            const previewContainer = document.getElementById('image-preview-container');
+            const imagePreview = document.getElementById('image-preview');
+            const removeBtn = document.getElementById('remove-btn');
+            const btnAnalyze = document.getElementById('btn-analyze');
+            const btnGallery = document.getElementById('btn-gallery');
+            const btnCapture = document.getElementById('btn-capture');
+            const btnBrowseInline = document.getElementById('btn-browse-inline');
+
+            // Handle file selection
+            const handleFile = (file) => {
+                if (file && (file.type === 'image/jpeg' || file.type === 'image/png')) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        imagePreview.src = e.target.result;
+                        placeholder.classList.add('hidden');
+                        previewContainer.classList.remove('hidden');
+                        
+                        // Enable Analyze button
+                        btnAnalyze.disabled = false;
+                        btnAnalyze.classList.remove('opacity-50', 'cursor-not-allowed');
+                        
+                        // Add WinUI elevation to button
+                        btnAnalyze.classList.add('shadow-[0_4px_14px_0_rgba(15,82,56,0.39)]');
+                    };
+                    reader.readAsDataURL(file);
+                }
+            };
+
+            // Click to upload
+            dropZone.addEventListener('click', (e) => {
+                if(e.target !== removeBtn && !removeBtn.contains(e.target) && e.target !== btnBrowseInline && !btnBrowseInline.contains(e.target)) {
+                    fileInput.click();
+                }
+            });
+
+            btnGallery.addEventListener('click', () => fileInput.click());
+            btnBrowseInline.addEventListener('click', (e) => {
+                e.stopPropagation();
+                fileInput.click();
+            });
+
+            btnCapture.addEventListener('click', () => {
+                // In a real app, this would open device camera
+                fileInput.setAttribute('capture', 'environment');
+                fileInput.click();
+                setTimeout(() => fileInput.removeAttribute('capture'), 100);
+            });
+
+            fileInput.addEventListener('change', (e) => {
+                if (e.target.files.length > 0) {
+                    handleFile(e.target.files[0]);
+                }
+            });
+
+            // Drag and drop events
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, preventDefaults, false);
+            });
+
+            function preventDefaults (e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropZone.addEventListener(eventName, () => {
+                    dropZone.classList.add('border-primary', 'bg-surface-container-low');
+                }, false);
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, () => {
+                    dropZone.classList.remove('border-primary', 'bg-surface-container-low');
+                }, false);
+            });
+
+            dropZone.addEventListener('drop', (e) => {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                if (files.length > 0) {
+                    handleFile(files[0]);
+                }
+            });
+
+            // Remove Image
+            removeBtn.addEventListener('click', (e) => {
+                e.stopPropagation(); // Prevent triggering dropzone click
+                fileInput.value = '';
+                imagePreview.src = '';
+                placeholder.classList.remove('hidden');
+                previewContainer.classList.add('hidden');
+                
+                // Disable Analyze button
+                btnAnalyze.disabled = true;
+                btnAnalyze.classList.add('opacity-50', 'cursor-not-allowed');
+                btnAnalyze.classList.remove('shadow-[0_4px_14px_0_rgba(15,82,56,0.39)]');
+            });
+            
+            // Analyze Button Interaction
+            btnAnalyze.addEventListener('click', () => {
+                if(!btnAnalyze.disabled) {
+                    btnAnalyze.innerHTML = '<span class="material-symbols-outlined animate-spin" data-icon="sync">sync</span><span class="font-title-md font-semibold">Analyzing...</span>';
+                    // Simulate processing
+                    setTimeout(() => {
+                        btnAnalyze.innerHTML = '<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span><span class="font-title-md font-semibold">Analysis Complete</span>';
+                    }, 2000);
+                }
+            });
+        });
+    </script>
+</body></html>

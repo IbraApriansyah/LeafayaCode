@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PhytoScan AI - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#191c1e",
+                        "background": "#f7f9fb",
+                        "on-primary-fixed-variant": "#0e5138",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#d8e3fa",
+                        "primary-fixed-dim": "#95d4b3",
+                        "on-background": "#191c1e",
+                        "secondary-fixed-dim": "#85d7ad",
+                        "surface-variant": "#e0e3e5",
+                        "on-tertiary-container": "#cfdbf2",
+                        "on-primary": "#ffffff",
+                        "tertiary-container": "#556073",
+                        "secondary": "#0e6c4a",
+                        "primary-fixed": "#b1f0ce",
+                        "tertiary": "#3d485b",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-primary-container": "#a8e7c5",
+                        "on-tertiary-fixed-variant": "#3c475a",
+                        "primary": "#0f5238",
+                        "tertiary-fixed-dim": "#bcc7dd",
+                        "outline": "#707973",
+                        "on-secondary-container": "#19724f",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#bfc9c1",
+                        "inverse-surface": "#2d3133",
+                        "inverse-primary": "#95d4b3",
+                        "surface-tint": "#2c694e",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface-bright": "#f7f9fb",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#a0f4c8",
+                        "on-tertiary-fixed": "#111c2c",
+                        "surface-dim": "#d8dadc",
+                        "on-secondary-fixed-variant": "#005236",
+                        "primary-container": "#2d6a4f",
+                        "secondary-container": "#a0f4c8",
+                        "surface": "#f7f9fb",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#002114",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f2f4f6",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#002113",
+                        "surface-container": "#eceef0",
+                        "on-surface-variant": "#404943",
+                        "surface-container-high": "#e6e8ea"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "container-max": "1440px",
+                        "gutter": "16px",
+                        "margin-page": "32px",
+                        "unit": "4px",
+                        "safe": "env(safe-area-inset-bottom)"
+                    },
+                    "fontFamily": {
+                        "label-xs": ["Inter", "sans-serif"],
+                        "headline-lg-mobile": ["Inter", "sans-serif"],
+                        "title-md": ["Inter", "sans-serif"],
+                        "body-sm": ["Inter", "sans-serif"],
+                        "display": ["Inter", "sans-serif"],
+                        "headline-lg": ["Inter", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "label-xs": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "500" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "display": ["40px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Hide scrollbar for cleaner UI */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+        body {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-sm antialiased min-h-screen flex flex-col selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="bg-surface/80 backdrop-blur-md dark:bg-surface-dim shadow-sm flex items-center justify-between px-margin-mobile h-16 w-full z-50 sticky top-0 border-b border-surface-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim" style="font-variation-settings: 'FILL' 1;">biotech</span>
+<span class="text-headline-lg-mobile font-headline-lg-mobile font-bold text-primary dark:text-primary-fixed-dim tracking-tight">PhytoScan AI</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center cursor-pointer hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">person</span>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 px-margin-mobile py-6 pb-28 space-y-8 overflow-y-auto">
+<!-- Welcome Hero -->
+<section class="space-y-1">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Halo, Budi 👋</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Pantau kesehatan kebun Anda hari ini.</p>
+</section>
+<!-- Stats Bento Card (WinUI Level 1) -->
+<section class="bg-surface-container-lowest rounded-xl border border-surface-variant shadow-sm p-5 relative overflow-hidden group">
+<!-- Subtle gradient decoration -->
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-primary-container/20 rounded-full blur-2xl group-hover:bg-primary-container/30 transition-colors"></div>
+<div class="flex items-center justify-between relative z-10">
+<div class="space-y-1">
+<p class="font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider">Aktivitas Hari Ini</p>
+<p class="font-title-md text-title-md text-on-surface font-semibold flex items-baseline gap-2">
+<span class="text-3xl text-primary">3</span> Daun Dianalisis
+                    </p>
+</div>
+<div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">energy_savings_leaf</span>
+</div>
+</div>
+<div class="mt-4 flex gap-2">
+<span class="bg-surface-variant text-on-surface-variant font-label-xs text-label-xs px-2.5 py-1 rounded-full">2 Tomat</span>
+<span class="bg-surface-variant text-on-surface-variant font-label-xs text-label-xs px-2.5 py-1 rounded-full">1 Cabai</span>
+</div>
+</section>
+<!-- Quick Actions Grid -->
+<section class="grid grid-cols-2 gap-4">
+<!-- Primary Action -->
+<button class="bg-primary text-on-primary rounded-xl p-5 flex flex-col items-start gap-4 shadow-sm active:scale-95 transition-transform duration-150 relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">photo_camera</span>
+</div>
+<div class="text-left">
+<span class="font-title-md text-title-md font-semibold block">Mulai Deteksi</span>
+<span class="font-label-xs text-label-xs opacity-80 mt-1 block">Scan daun baru</span>
+</div>
+</button>
+<!-- Secondary Action -->
+<button class="bg-surface-container-lowest border border-surface-variant text-on-surface rounded-xl p-5 flex flex-col items-start gap-4 shadow-sm hover:bg-surface-container-highest active:scale-95 transition-transform duration-150">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px] text-primary">history</span>
+</div>
+<div class="text-left">
+<span class="font-title-md text-title-md font-semibold block">Lihat Riwayat</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant mt-1 block">Hasil sebelumnya</span>
+</div>
+</button>
+</section>
+<!-- Recent Scans List -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="font-title-md text-title-md text-on-surface font-semibold">Terkini</h2>
+<button class="font-label-xs text-label-xs text-primary hover:underline">Lihat Semua</button>
+</div>
+<div class="space-y-3">
+<!-- Item 1 (Infected) -->
+<div class="bg-surface-container-lowest rounded-xl border border-surface-variant p-3 flex items-center gap-4 hover:bg-surface-container-highest transition-colors cursor-pointer group shadow-sm">
+<div class="w-14 h-14 rounded-lg bg-surface-variant flex-shrink-0 overflow-hidden relative border border-surface-variant">
+<img alt="Daun tomat dengan bercak kuning" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="A close-up photograph of a single tomato plant leaf showing early signs of yellowing spots, typical of a viral infection. The leaf is set against a clean, bright white laboratory background with soft, even lighting to emphasize the agricultural texture. The overall aesthetic is scientific, crisp, and high-resolution, matching a modern plant pathology context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAb-xpvsciuo26UTA_nBv1ZgToXEo667LWoHegQsE2Km9H9GkwtLu-YVPD2H7uNuDPKnuJjCDNmuxFTr0PZNxlaLSM039zD5XJWENi-h5RNQ1xnB1mqlrRmVx4AYfe42Gtvpf0DR_oNvnyPskS_HdPnSz1z-9ZgY27nnfGUQs5Je6xUl8jGsEzG9TC1LeyAoDOn9CV2Bj5xejB4cos8nnHDj-jPYsZlIHAtiBewmPKEcBJb1uQ2_c_m46RjaCudJLkxg-Mm3-j6bQ"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-body-sm text-body-sm font-semibold text-on-surface truncate">Bercak Daun Fungal</p>
+<p class="font-label-xs text-label-xs text-on-surface-variant mt-0.5">Tomat • 2 jam lalu</p>
+</div>
+<div class="flex-shrink-0">
+<span class="bg-error-container text-on-error-container font-label-xs text-label-xs px-2.5 py-1 rounded-full whitespace-nowrap">Terditeksi</span>
+</div>
+</div>
+<!-- Item 2 (Healthy) -->
+<div class="bg-surface-container-lowest rounded-xl border border-surface-variant p-3 flex items-center gap-4 hover:bg-surface-container-highest transition-colors cursor-pointer group shadow-sm">
+<div class="w-14 h-14 rounded-lg bg-surface-variant flex-shrink-0 overflow-hidden relative border border-surface-variant">
+<img alt="Daun sehat" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="A macro photograph of a perfectly healthy, vibrant green leaf from an agricultural crop, showing intricate vein details and a slightly glossy surface. The lighting is natural and bright, simulating sunlight in a greenhouse. The background is softly blurred. The image conveys health, precision, and botanical purity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAL9xWtvHDOcj58ggWjdwonk19HIJiKgIf3S92khQrV0IPVzVpdAjfynWXlbQ6tAm-CJTGPFV7KgjyId_4MyYtf9tNAEdzps_feCtwajOdBXCDE2zt3s_W5TP5rksJW_Z40qAvceNW8lym5eAEzKK4NFL9KoM5WGmzn6UfnuzgL-h1YBwgayZwaM3ZuBTmDvuMrt7k0tNfsLW-cKiWvST-7DGyuhzKasv80j3vjcH_gYgmw1o_DQm4RaD7fQm9hHwugY3w4cJpmQQ"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-body-sm text-body-sm font-semibold text-on-surface truncate">Sehat</p>
+<p class="font-label-xs text-label-xs text-on-surface-variant mt-0.5">Cabai • 5 jam lalu</p>
+</div>
+<div class="flex-shrink-0">
+<span class="bg-secondary-container text-on-secondary-container font-label-xs text-label-xs px-2.5 py-1 rounded-full whitespace-nowrap">Aman</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-surface-container/90 backdrop-blur-md dark:bg-surface-container-lowest shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 px-2 pb-safe rounded-t-xl border-t border-surface-variant">
+<!-- Active: Dashboard -->
+<button class="flex flex-col items-center justify-center bg-secondary-container dark:bg-on-primary-fixed-variant text-on-secondary-container dark:text-primary-fixed rounded-full px-5 py-1.5 transform scale-95 duration-200">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-xs text-label-xs mt-1">Dashboard</span>
+</button>
+<!-- Inactive: Scan -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1.5 hover:bg-surface-variant dark:hover:bg-surface-container-highest rounded-xl transition-colors">
+<span class="material-symbols-outlined text-[24px]">photo_camera</span>
+<span class="font-label-xs text-label-xs mt-1">Scan</span>
+</button>
+<!-- Inactive: History -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1.5 hover:bg-surface-variant dark:hover:bg-surface-container-highest rounded-xl transition-colors">
+<span class="material-symbols-outlined text-[24px]">history</span>
+<span class="font-label-xs text-label-xs mt-1">History</span>
+</button>
+<!-- Inactive: Info -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1.5 hover:bg-surface-variant dark:hover:bg-surface-container-highest rounded-xl transition-colors">
+<span class="material-symbols-outlined text-[24px]">info</span>
+<span class="font-label-xs text-label-xs mt-1">Info</span>
+</button>
+</nav>
+</body></html>

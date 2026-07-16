@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="Leafaya.Views.ResultView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer>
+        <StackPanel MaxWidth="1180" Spacing="24">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Spacing="6">
+                    <TextBlock
+                        FontSize="34"
+                        FontWeight="SemiBold"
+                        Text="Analysis Results" />
+                    <TextBlock
+                        FontSize="14"
+                        Foreground="{StaticResource MutedTextBrush}"
+                        Text="Detailed breakdown of the leaf scan." />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12">
+                    <Button
+                        Padding="16,10"
+                        Background="{StaticResource SurfaceBrush}"
+                        BorderBrush="{StaticResource OutlineBrush}"
+                        CornerRadius="8">
+                        <TextBlock Text="Share Report" />
+                    </Button>
+                    <Button
+                        Padding="18,10"
+                        Background="{StaticResource PrimaryBrush}"
+                        BorderBrush="{StaticResource PrimaryBrush}"
+                        CornerRadius="8">
+                        <TextBlock Foreground="White" Text="Simpan ke Riwayat" />
+                    </Button>
+                </StackPanel>
+            </Grid>
+
+            <Grid ColumnSpacing="24">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="0.9*" />
+                    <ColumnDefinition Width="1.3*" />
+                </Grid.ColumnDefinitions>
+
+                <Border
+                    Background="{StaticResource SurfaceBrush}"
+                    BorderBrush="{StaticResource OutlineBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <StackPanel>
+                        <Grid Height="440" Background="{StaticResource SurfaceLowBrush}">
+                            <Image
+                                x:Name="ResultImage"
+                                Stretch="UniformToFill"
+                                Visibility="Collapsed" />
+                            <Ellipse
+                                x:Name="ResultPlaceholderCircle"
+                                Width="260"
+                                Height="260"
+                                Fill="{StaticResource SecondaryContainerBrush}"
+                                Opacity="0.8" />
+                            <Path
+                                x:Name="ResultPlaceholderLeaf"
+                                Width="250"
+                                Height="290"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Data="M125,8 C210,62 220,184 126,282 C42,196 32,76 125,8 Z"
+                                Fill="{StaticResource PrimaryContainerBrush}"
+                                Opacity="0.9" />
+                        </Grid>
+                        <Grid Padding="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                x:Name="ResultImageInfo"
+                                FontSize="12"
+                                Foreground="{StaticResource MutedTextBrush}"
+                                Text="Belum ada gambar dianalisis" />
+                            <TextBlock
+                                x:Name="ResultScanTime"
+                                Grid.Column="1"
+                                FontSize="12"
+                                Foreground="{StaticResource MutedTextBrush}"
+                                Text="" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <StackPanel Grid.Column="1" Spacing="18">
+                    <Border Style="{StaticResource CardBorderStyle}">
+                        <StackPanel Spacing="8">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <TextBlock
+                                    x:Name="DiseaseNameText"
+                                    FontSize="26"
+                                    FontWeight="SemiBold"
+                                    Text="Belum Ada Hasil" />
+                                <Border
+                                    Padding="10,4"
+                                    Background="{StaticResource ErrorContainerBrush}"
+                                    CornerRadius="12">
+                                    <TextBlock
+                                        x:Name="DiseaseStatusText"
+                                        FontSize="12"
+                                        Foreground="{StaticResource ErrorTextBrush}"
+                                        Text="Menunggu Scan" />
+                                </Border>
+                            </StackPanel>
+                            <TextBlock
+                                x:Name="DiseaseSubtitleText"
+                                FontSize="16"
+                                Foreground="{StaticResource MutedTextBrush}"
+                                Text="Jalankan inferensi dari halaman Pindai Daun." />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource CardBorderStyle}">
+                        <StackPanel Spacing="12">
+                            <Grid>
+                                <TextBlock
+                                    FontSize="18"
+                                    FontWeight="SemiBold"
+                                    Text="Confidence Score" />
+                                <TextBlock
+                                    x:Name="ConfidenceText"
+                                    HorizontalAlignment="Right"
+                                    FontSize="22"
+                                    FontWeight="SemiBold"
+                                    Foreground="{StaticResource PrimaryBrush}"
+                                    Text="0%" />
+                            </Grid>
+                            <ProgressBar
+                                x:Name="ConfidenceProgress"
+                                Height="8"
+                                Foreground="{StaticResource PrimaryBrush}"
+                                Maximum="100"
+                                Value="0" />
+                            <TextBlock
+                                FontSize="12"
+                                Foreground="{StaticResource MutedTextBrush}"
+                                Text="AI diagnostic certainty based on visual morphology analysis." />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource CardBorderStyle}">
+                        <StackPanel Spacing="18">
+                            <StackPanel Orientation="Horizontal" Spacing="24">
+                                <TextBlock
+                                    FontSize="14"
+                                    FontWeight="SemiBold"
+                                    Foreground="{StaticResource PrimaryBrush}"
+                                    Text="Overview" />
+                                <TextBlock
+                                    FontSize="14"
+                                    Foreground="{StaticResource MutedTextBrush}"
+                                    Text="Treatment Recommendations" />
+                            </StackPanel>
+                            <Rectangle Height="1" Fill="{StaticResource SurfaceVariantBrush}" />
+                            <StackPanel Spacing="8">
+                                <TextBlock FontWeight="SemiBold" Text="Symptoms" />
+                                <TextBlock
+                                    x:Name="SymptomsText"
+                                    Foreground="{StaticResource MutedTextBrush}"
+                                    Text="Hasil akan muncul setelah gambar daun dianalisis."
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+                            <StackPanel Spacing="8">
+                                <TextBlock FontWeight="SemiBold" Text="Transmission" />
+                                <TextBlock
+                                    x:Name="TransmissionText"
+                                    Foreground="{StaticResource MutedTextBrush}"
+                                    Text="-"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

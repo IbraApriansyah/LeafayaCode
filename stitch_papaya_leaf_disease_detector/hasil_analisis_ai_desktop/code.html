@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PhytoScan AI - Analysis Results</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Segoe+UI+Variable:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+        }
+        .winui-card {
+            background-color: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(40px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02), 0 0 2px rgba(0,0,0,0.04);
+        }
+        .winui-button {
+            border-radius: 4px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            transition: all 0.1s ease-in-out;
+        }
+        .winui-button:hover {
+            background-color: rgba(0, 0, 0, 0.04);
+        }
+        .winui-button:active {
+            background-color: rgba(0, 0, 0, 0.08);
+            transform: scale(0.98);
+        }
+        .winui-button-primary {
+            background-color: #0067C0;
+            color: white;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        .winui-button-primary:hover {
+            background-color: #005A9E;
+        }
+        .winui-button-primary:active {
+            background-color: #004C87;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-surface": "#1A1A1A",
+                        "background": "#F3F3F3",
+                        "surface-variant": "#E5E5E5",
+                        "on-surface-variant": "#595959",
+                        "primary": "#0067C0",
+                        "on-primary": "#FFFFFF",
+                        "error-container": "#FDE7E9",
+                        "on-error-container": "#C42B1C",
+                        "outline-variant": "#D1D1D1",
+                    },
+                    fontFamily: {
+                        "sans": ["Segoe UI Variable", "Segoe UI", "system-ui", "sans-serif"],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface antialiased selection:bg-primary/20">
+<header class="bg-white/80 backdrop-blur-md w-full shadow-[0_1px_3px_rgba(0,0,0,0.05)] flex items-center justify-between px-6 h-14 z-50 transition-colors fixed top-0">
+<div class="flex items-center gap-4">
+<button class="winui-button p-2 flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<span class="text-[18px] font-semibold text-on-surface">PhytoScan AI</span>
+</div>
+<span class="material-symbols-outlined text-primary text-[24px]">biotech</span>
+</header>
+<main class="pt-24 pb-16 px-6 max-w-[1200px] mx-auto">
+<div class="mb-6 flex justify-between items-end">
+<div>
+<h1 class="text-[28px] font-semibold leading-tight">Analysis Results</h1>
+<p class="text-on-surface-variant mt-1 text-[14px]">Detailed breakdown of the leaf scan</p>
+</div>
+<div class="flex gap-3">
+<button class="winui-button bg-white text-on-surface text-[14px] font-medium py-2 px-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">share</span>
+                        Share Report
+                    </button>
+<button class="winui-button winui-button-primary text-[14px] font-medium py-2 px-6 flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined icon-fill text-[18px]">bookmark_add</span>
+                        Simpan ke Riwayat
+                    </button>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Left Column: Image -->
+<div class="lg:col-span-5 flex flex-col gap-6">
+<section class="winui-card overflow-hidden">
+<div class="aspect-square w-full relative bg-gray-100">
+<img alt="Analyzed Leaf" class="w-full h-full object-cover" data-alt="A highly detailed, macro photograph of a broad green plant leaf showing distinct signs of viral infection, specifically chlorotic ring spots and mottling indicative of Papaya Ringspot Virus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqohtb8BLJM_rXjkXKdvsRfdrxaaTEc0O0KlfJ89VhwM4bufZ_idAYXVixJGWMYkIKZklJkaclkzJ5M3eaZ3CcwEEtV8LnwJGuIlOP8VOvw6gKVqar53TTDcbMHXuuMACDaDVc8tX0ltxIQuYTfY2x1_td2FORoCZmRHma70XjFBCGHGeABC3QgndzsBTfeIZdGdltdSJo3Ori60zQfE1hDdQ_nemb9_mzcOcGP1tma4wfTrBnZQCrhdsnTDqnY-tERsVVgGZSDg"/>
+<div class="absolute top-[25%] left-[20%] w-[40%] h-[35%] border-2 border-[#0067C0] rounded-sm shadow-[0_0_0_1px_rgba(255,255,255,0.5)] pointer-events-none animate-pulse">
+<div class="absolute -top-7 left-[-2px] bg-primary text-white text-[12px] font-medium px-2 py-1 rounded-sm shadow-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">center_focus_strong</span>
+                                Detection Region
+                            </div>
+</div>
+</div>
+<div class="p-4 bg-white/50 border-t border-surface-variant flex items-center justify-between">
+<span class="text-[12px] text-on-surface-variant">Image Resolution: 1024x1024</span>
+<span class="text-[12px] text-on-surface-variant">Scan Time: 1.2s</span>
+</div>
+</section>
+</div>
+<!-- Right Column: Details -->
+<div class="lg:col-span-7 flex flex-col gap-6">
+<section class="winui-card p-6">
+<div class="flex items-start justify-between mb-4">
+<div>
+<div class="flex items-center gap-3 mb-1">
+<h2 class="text-[24px] font-semibold text-on-surface">Bercak Cincin</h2>
+<span class="bg-error-container text-on-error-container text-[12px] font-medium px-2.5 py-0.5 rounded-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+                                Viral Infection
+                            </span>
+</div>
+<p class="text-on-surface-variant text-[16px]">Papaya Ringspot Virus (PRSV)</p>
+</div>
+</div>
+</section>
+<section class="winui-card p-6">
+<div class="flex items-center justify-between mb-3">
+<h3 class="text-[16px] font-semibold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">analytics</span>
+                            Confidence Score
+                        </h3>
+<span class="text-[20px] text-primary font-semibold">94%</span>
+</div>
+<div class="w-full bg-gray-200 rounded-full h-1.5 overflow-hidden mb-2">
+<div class="bg-primary h-1.5 rounded-full transition-all duration-1000 ease-out" style="width: 94%;"></div>
+</div>
+<p class="text-on-surface-variant text-[12px]">AI diagnostic certainty based on visual morphology analysis.</p>
+</section>
+<section class="winui-card">
+<div class="border-b border-surface-variant px-6 py-2 flex gap-6">
+<button class="text-[14px] text-primary border-b-2 border-primary pb-2 pt-2 font-semibold">Overview</button>
+<button class="text-[14px] text-on-surface-variant hover:text-on-surface transition-colors pb-2 pt-2">Treatment Recommendations</button>
+</div>
+<div class="p-6 space-y-6">
+<div>
+<h4 class="text-[14px] font-semibold mb-2">Symptoms</h4>
+<p class="text-[14px] text-on-surface-variant leading-relaxed">
+                                Characterized by severe mottling and distortion of leaves, often accompanied by prominent dark green ringspots on the fruit and water-soaked streaks on the stems and petioles. The plant may exhibit stunted growth and significant yield reduction if infected early.
+                            </p>
+</div>
+<div class="h-px w-full bg-surface-variant"></div>
+<div>
+<h4 class="text-[14px] font-semibold mb-2">Transmission</h4>
+<p class="text-[14px] text-on-surface-variant leading-relaxed flex items-start gap-2">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant mt-0.5">pest_control</span>
+                                Primarily transmitted by aphids in a non-persistent manner. It can also be transmitted mechanically through sap, though this is less common in field conditions. Not seed-borne.
+                            </p>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+</body></html>
